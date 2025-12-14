@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khalida's Kitchen | Homemade Happiness Delivered</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B', // Amber/Mustard
+                        secondary: '#422006', // Deep Brown
+                        accent: '#FFF8E1', // Cream
+                        navy: '#0f172a',    // For Subscribe Section
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'texture': "url('https://www.transparenttextures.com/patterns/cubes.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FAFAF9;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loader Animation */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background-color: #FFF8E1;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        .loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .steam-path {
+            animation: rise 2s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        .steam-path:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .steam-path:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+        }
+
+        /* Fade In Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+
+        /* Page Transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Nav Link Underline Animation */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #F59E0B;
+            /* Primary Color */
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active-link::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="w-32 h-32 relative mb-4">
+            <!-- SVG Logo Code -->
+            <svg viewBox="0 0 100 100"
+                class="w-full h-full bg-primary rounded-2xl shadow-xl overflow-hidden border-2 border-white/20">
+                <!-- Steam -->
+                <path class="steam-path" d="M35 30 Q40 20 35 15" stroke="white" stroke-width="4" stroke-linecap="round"
+                    fill="none" />
+                <path class="steam-path" d="M50 25 Q55 15 50 10" stroke="white" stroke-width="4" stroke-linecap="round"
+                    fill="none" />
+                <path class="steam-path" d="M65 30 Q70 20 65 15" stroke="white" stroke-width="4" stroke-linecap="round"
+                    fill="none" />
+
+                <!-- Dome -->
+                <path d="M20 65 A30 25 0 0 1 80 65 Z" fill="#FFF8E1" />
+                <circle cx="50" cy="38" r="4" fill="#422006" />
+
+                <!-- Plate -->
+                <path d="M15 65 L85 65 L85 70 Q85 75 80 75 L20 75 Q15 75 15 70 Z" fill="#422006" />
+
+                <text x="50" y="92" font-size="12" font-weight="bold" fill="#422006" text-anchor="middle"
+                    font-family="sans-serif">KHALIDA'S</text>
+            </svg>
+        </div>
+        <h1 class="text-3xl font-serif font-bold text-secondary">Khalida's Kitchen</h1>
+        <div class="mt-4 w-48 h-1 bg-orange-200 rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-full animate-[ping_1.5s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" onclick="switchPage('home')" class="flex items-center gap-3 group">
+                <div class="relative group-hover:scale-105 transition-transform duration-300">
+                    <img src="/logo/logo.jpg" alt="Khalida's Kitchen Logo"
+                        class="w-12 h-12 md:w-14 md:h-14 object-cover rounded-lg border-2 border-white/20 shadow-md">
+                </div>
+                <div class="flex flex-col">
+                    <span id="nav-brand-title"
+                        class="text-xl md:text-2xl font-serif font-bold tracking-tight text-white transition-colors">Khalida's
+                        Kitchen</span>
+                    <span id="nav-brand-subtitle"
+                        class="text-xs font-sans tracking-widest uppercase text-amber-300 transition-colors">Delicious
+                        Home
+                        Food</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <button onclick="switchPage('home')"
+                    class="nav-link text-white/90 hover:text-primary font-medium text-sm tracking-wide transition-colors"
+                    data-page="home">Home</button>
+                <button onclick="switchPage('menu')"
+                    class="nav-link text-white/90 hover:text-primary font-medium text-sm tracking-wide transition-colors"
+                    data-page="menu">Menu</button>
+                <button onclick="switchPage('about')"
+                    class="nav-link text-white/90 hover:text-primary font-medium text-sm tracking-wide transition-colors"
+                    data-page="about">About</button>
+                <button onclick="switchPage('blog')"
+                    class="nav-link text-white/90 hover:text-primary font-medium text-sm tracking-wide transition-colors"
+                    data-page="contact">Blog</button>
+                <button onclick="switchPage('contact')"
+                    class="nav-link text-white/90 hover:text-primary font-medium text-sm tracking-wide transition-colors"
+                    data-page="contact">Contact</button>
+
+
+                <button onclick="switchPage('contact')"
+                    class="bg-primary hover:bg-amber-600 text-white px-6 py-2.5 rounded-full font-bold shadow-lg transition-transform hover:-translate-y-0.5">Order
+                    Now</button>
+
+                <button onclick="toggleCart()" class="relative group">
+                    <div class="bg-primary p-2 rounded-full hover:bg-amber-600 transition-colors text-white">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    </div>
+                    <span id="cart-badge-desktop"
+                        class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-4 md:hidden">
+                <button onclick="toggleCart()" class="relative text-white" id="mobile-cart-btn">
+                    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                    <span id="cart-badge-mobile"
+                        class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="text-white transition-colors" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col pt-24 px-8 md:hidden">
+            <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-secondary">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <div class="flex flex-col space-y-6">
+                <button onclick="switchPage('home'); toggleMobileMenu()"
+                    class="text-left font-serif font-bold text-3xl text-secondary hover:text-primary">Home</button>
+                <button onclick="switchPage('menu'); toggleMobileMenu()"
+                    class="text-left font-serif font-bold text-3xl text-secondary hover:text-primary">Menu</button>
+                <button onclick="switchPage('about'); toggleMobileMenu()"
+                    class="text-left font-serif font-bold text-3xl text-secondary hover:text-primary">About</button>
+                <button onclick="switchPage('blog'); toggleMobileMenu()"
+                    class="text-left font-serif font-bold text-3xl text-secondary hover:text-primary">Blog</button>
+                <button onclick="switchPage('contact'); toggleMobileMenu()"
+                    class="text-left font-serif font-bold text-3xl text-secondary hover:text-primary">Contact</button>
+            </div>
+            <div class="mt-auto mb-12">
+                <p class="text-slate-500 text-sm mb-4">Ready to eat?</p>
+                <button onclick="switchPage('menu'); toggleMobileMenu()"
+                    class="bg-primary text-white py-4 rounded-xl font-bold w-full text-lg shadow-xl">Order Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="home-page" class="page-section active-page">
+
+            <!-- Hero Section -->
+            <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=2000"
+                        alt="Food Background"
+                        class="w-full h-full object-cover animate-[pulse_10s_ease-in-out_infinite] scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
+                </div>
+
+                <div class="container mx-auto px-6 relative z-10 text-center pt-20">
+                    <div class="reveal active">
+                        <div
+                            class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 px-6 py-2 rounded-full text-sm font-bold tracking-widest uppercase mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i> Lahore's #1 Cloud Kitchen
+                        </div>
+
+                        <h1
+                            class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white leading-tight drop-shadow-2xl mb-6">
+                            Homemade <br />
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Happiness</span>
+                        </h1>
+
+                        <p
+                            class="text-lg md:text-2xl text-slate-200 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                            Freshly prepared, restaurant-quality meals crafted by Mom. <br class="hidden md:block" />
+                            Delivering authentic taste straight to your doorstep.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                            <button onclick="switchPage('menu')"
+                                class="bg-primary hover:bg-amber-600 text-white px-10 py-5 rounded-full font-bold text-lg shadow-xl transition-transform hover:scale-105 flex items-center justify-center gap-3">
+                                View Daily Menu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="switchPage('contact')"
+                                class="bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 px-10 py-5 rounded-full font-bold text-lg transition-transform hover:scale-105">
+                                Book Catering
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="reveal">
+                            <div class="relative">
+                                <div
+                                    class="absolute top-4 left-4 w-full h-full border-4 border-primary rounded-3xl -z-10">
+                                </div>
+                                <img src="https://media.istockphoto.com/id/666181300/photo/indian-vegetarian-office-or-school-lunch-box-or-tiffin-with-north-indian-or-maharashtrian.jpg?s=612x612&w=0&k=20&c=ae6PeLTMaSroB7wKnkznV1Cg7HQv-uJSYAonkozFad8="
+                                    class="rounded-3xl shadow-lg w-full object-cover h-[500px]" alt="Lunchbox">
+                            </div>
+                        </div>
+                        <div class="reveal">
+                            <h2 class="text-3xl md:text-4xl font-serif font-bold text-secondary mb-4">Khalida's Kitchen
+                                is well-known for its lunchbox service in Lahore</h2>
+                            <p class="text-primary font-bold text-sm mb-6 uppercase tracking-wider">First, have a free
+                                taste of the Meals and then make your decisions</p>
+
+                            <div class="border-l-4 border-primary pl-6 mb-8">
+                                <h3 class="text-2xl font-bold text-secondary mb-2">Hungry for a Home-Like Bite?</h3>
+                                <p class="text-slate-600 text-sm">Sign up for the lunch service everyone in Lahore is
+                                    talking about.</p>
+                            </div>
+
+                            <ul class="space-y-4 mb-8 text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-primary mt-1"></i>
+                                    <span>A clean and hygienic lunch box with comforting, home-like flavors.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-primary mt-1"></i>
+                                    <span>Affordable and Delicious Meals.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-primary mt-1"></i>
+                                    <span>Fast Food Delivered to your Office or Hostel.</span>
+                                </li>
+                            </ul>
+
+                            <button onclick="switchPage('contact')"
+                                class="bg-secondary text-white px-8 py-3 rounded-md font-bold hover:bg-primary transition-colors">
+                                GET STARTED
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 bg-white overflow-hidden">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div class="reveal">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="bg-secondary p-3 rounded-full text-white">
+                                    <i data-lucide="quote" class="w-6 h-6"></i>
+                                </div>
+                                <h2 class="text-3xl font-bold text-secondary leading-tight">The food You Eat Should be
+                                    Perfect And This is Our Responsibility</h2>
+                            </div>
+
+                            <p class="text-slate-600 mb-8 leading-relaxed">
+                                At Khalida's Kitchen, we ensure top-quality, clean, and affordable meals made with fresh
+                                ingredients. This ensures we provide a hygienic lunch box and comforting meals with the
+                                fastest delivery in Gulberg, Lahore.
+                            </p>
+
+                            <!-- Progress Bars -->
+                            <div class="mb-6">
+                                <div class="flex justify-between mb-1">
+                                    <span class="font-bold text-secondary text-sm">Quality Food</span>
+                                    <span class="text-slate-400 text-sm">92%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <div class="flex justify-between mb-1">
+                                    <span class="font-bold text-secondary text-sm">Various Menus</span>
+                                    <span class="text-slate-400 text-sm">90%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-500 text-sm italic border-l-4 border-primary pl-4">
+                                We consider it our responsibility to provide you with a nutritious meal and the comfort
+                                of "Ghar ka Khana".
+                            </p>
+                        </div>
+
+                        <div class="reveal relative">
+                            <!-- Image Collage Placeholder -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=400"
+                                    class="rounded-2xl h-48 w-full object-cover">
+                                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=400"
+                                    class="rounded-2xl h-48 w-full object-cover mt-8">
+                                <img src="https://tiffy.io/wp-content/uploads/2025/04/2149182237.jpg"
+                                    class="rounded-2xl h-48 w-full object-cover -mt-8">
+                                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=400"
+                                    class="rounded-2xl h-48 w-full object-cover">
+                            </div>
+                            <!-- Center Badge -->
+                            <div
+                                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-secondary rounded-full p-6 border-4 border-white shadow-xl">
+                                <i data-lucide="utensils-crossed" class="w-10 h-10 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Features Section -->
+            <section class="py-24 bg-texture relative">
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="grid md:grid-cols-3 gap-12">
+                        <div
+                            class="reveal bg-white p-10 rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 group">
+                            <div
+                                class="w-20 h-20 bg-orange-50 text-primary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
+                                <i data-lucide="utensils-crossed" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-secondary mb-4">Freshly Prepared</h3>
+                            <p class="text-slate-500 leading-relaxed">No frozen cuts. We cook fresh every morning for
+                                lunch orders ensuring premium quality.</p>
+                        </div>
+                        <div
+                            class="reveal bg-white p-10 rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 group transition-delay-200">
+                            <div
+                                class="w-20 h-20 bg-orange-50 text-primary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
+                                <i data-lucide="heart" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-secondary mb-4">Mom's Recipe</h3>
+                            <p class="text-slate-500 leading-relaxed">Authentic homemade taste crafted with love and
+                                premium spices, just like home.</p>
+                        </div>
+                        <div
+                            class="reveal bg-white p-10 rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-100 group transition-delay-400">
+                            <div
+                                class="w-20 h-20 bg-orange-50 text-primary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
+                                <i data-lucide="truck" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-secondary mb-4">Fast Delivery</h3>
+                            <p class="text-slate-500 leading-relaxed">Hot food delivered in spill-proof packaging
+                                straight to your office or home table.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Home Menu Preview (With Tabs) -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <span class="text-primary font-bold tracking-widest uppercase text-sm">Delicious Choices</span>
+                        <h2 class="text-4xl font-serif font-bold text-secondary mt-3">Explore Our Menu</h2>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 mb-12">
+                        <button
+                            class="home-menu-tab active px-6 py-2 rounded-full font-medium border border-secondary bg-secondary text-white shadow"
+                            onclick="filterHomeMenu('meat', this)">Meat Delight</button>
+                        <button
+                            class="home-menu-tab px-6 py-2 rounded-full font-medium border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary"
+                            onclick="filterHomeMenu('fastfood', this)">Sandwiches & Rolls</button>
+                        <button
+                            class="home-menu-tab px-6 py-2 rounded-full font-medium border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary"
+                            onclick="filterHomeMenu('rice', this)">Rice Bar</button>
+                    </div>
+
+                    <div id="home-menu-grid" class="grid md:grid-cols-4 gap-8 mb-12">
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="switchPage('menu')"
+                            class="border-2 border-secondary text-secondary hover:bg-secondary hover:text-white font-bold py-3 px-10 rounded-full transition-all transform hover:scale-105">View
+                            Complete Menu</button>
+                    </div>
+                </div>
+            </section>
+            <!-- WORKING PROCESS SECTION (Inspired by Image 3) -->
+            <section class="py-24 bg-orange-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <p class="font-serif italic text-primary text-xl mb-2">Our Work</p>
+                        <h2 class="text-4xl font-bold text-secondary">Our Working Process</h2>
+                        <p class="text-slate-500 mt-4 max-w-2xl mx-auto">We obtain the best ingredients from our
+                            selected vendors and cook the dishes carefully to craft perfection.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-12 text-center">
+                        <!-- Step 1 -->
+                        <div class="reveal">
+                            <div
+                                class="w-20 h-20 mx-auto border-2 border-primary rounded-lg flex items-center justify-center mb-6 bg-white shadow-sm relative">
+                                <span
+                                    class="absolute -top-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded-full">01</span>
+                                <i data-lucide="calendar-plus" class="w-8 h-8 text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-secondary mb-3">Make an Appointment</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Book an appointment with us to get the
+                                best-cooked and flavorful meals for your teams.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="reveal transition-delay-200">
+                            <div
+                                class="w-20 h-20 mx-auto border-2 border-primary rounded-lg flex items-center justify-center mb-6 bg-white shadow-sm relative">
+                                <span
+                                    class="absolute -top-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded-full">02</span>
+                                <i data-lucide="utensils" class="w-8 h-8 text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-secondary mb-3">Pay Your Catering</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">We offer secure payment options for
+                                corporate lunch catering services to ensure a hassle-free process.</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="reveal transition-delay-400">
+                            <div
+                                class="w-20 h-20 mx-auto border-2 border-primary rounded-lg flex items-center justify-center mb-6 bg-white shadow-sm relative">
+                                <span
+                                    class="absolute -top-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded-full">03</span>
+                                <i data-lucide="smile" class="w-8 h-8 text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-secondary mb-3">Enjoy Your Food</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Order the flavorful food and enjoy it with
+                                your team and boost the energy of your workspace.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- PACKAGES SECTION (Inspired by Image 3) -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <p class="font-serif italic text-primary text-xl mb-2">Our Packages</p>
+                        <h2 class="text-3xl md:text-4xl font-bold text-secondary">Choose Your Menu – Choices for <br />
+                            Foodies Like You!</h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <!-- Hostel Menu -->
+                        <div
+                            class="reveal border border-orange-100 bg-orange-50/30 rounded-3xl p-8 hover:shadow-xl transition-shadow text-center">
+                            <h3 class="font-bold text-secondary text-lg">Hostel Menu</h3>
+                            <p class="text-primary font-bold text-2xl my-2">30 Individuals</p>
+                            <p class="text-xs text-slate-400 mb-8 uppercase tracking-widest">Minimum</p>
+
+                            <ul class="space-y-4 mb-8 text-left inline-block">
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> 7 days a week</li>
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> Selected items only</li>
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> Free Delivery</li>
+                            </ul>
+
+                            <button onclick="switchPage('contact')"
+                                class="block w-full bg-secondary text-white py-3 rounded-md font-bold hover:bg-primary transition-colors uppercase text-sm">Book
+                                Now</button>
+                        </div>
+
+                        <!-- Corporate Menu -->
+                        <div
+                            class="reveal border border-orange-100 bg-orange-50 rounded-3xl p-8 hover:shadow-xl transition-shadow text-center relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 bg-primary text-white text-xs px-3 py-1 rounded-bl-xl font-bold">
+                                POPULAR</div>
+                            <h3 class="font-bold text-secondary text-lg">Corporate Menu</h3>
+                            <p class="text-primary font-bold text-2xl my-2">30 Individuals</p>
+                            <p class="text-xs text-slate-400 mb-8 uppercase tracking-widest">Minimum</p>
+
+                            <ul class="space-y-4 mb-8 text-left inline-block">
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> 5 days a week</li>
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> 8 Main Course Menu</li>
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> All Menu Items</li>
+                                <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check"
+                                        class="w-4 h-4 text-primary"></i> Free Delivery</li>
+                            </ul>
+
+                            <button onclick="switchPage('contact')"
+                                class="block w-full bg-secondary text-white py-3 rounded-md font-bold hover:bg-primary transition-colors uppercase text-sm">Book
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Home About Preview -->
+            <section class="py-24 bg-orange-50">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div class="reveal relative">
+                            <div class="absolute -top-6 -left-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=800"
+                                class="rounded-[2.5rem] shadow-2xl w-full relative z-10" alt="Cooking">
+                        </div>
+                        <div class="reveal">
+                            <h2 class="text-4xl font-serif font-bold text-secondary mb-6">Tradition Meets Modern
+                                Convenience</h2>
+                            <p class="text-slate-600 leading-relaxed mb-8 text-lg">
+                                Khalida's Kitchen is more than just a delivery service; it's a promise of quality.
+                                Based in the heart of Lahore, we bridge the gap between busy schedules and the craving
+                                for authentic "Ghar ka Khana".
+                                With no dine-in, we focus entirely on hygiene, taste, and timely delivery.
+                            </p>
+                            <button onclick="switchPage('about')"
+                                class="bg-secondary text-white px-8 py-3 rounded-full font-bold hover:bg-opacity-90 transition-all">Read
+                                Our Story</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- TESTIMONIALS SECTION (Inspired by Image 2) -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-secondary">Our Taste Speaks Through <br /> <span
+                                class="text-primary">Hundreds of Clients</span></h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Testimonial 1 -->
+                        <div
+                            class="reveal border border-slate-100 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                            <p class="font-serif text-primary italic mb-4">Testimonial</p>
+                            <h3 class="text-xl font-bold text-secondary mb-6">What They Say</h3>
+                            <div class="w-16 h-16 bg-slate-200 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex justify-center gap-1 text-primary mb-6">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-500 text-sm mb-6 italic">"Fresh, flavorful, and perfectly portioned!
+                                The variety in their menu keeps me excited for mealtime."</p>
+                            <p class="font-bold text-secondary text-sm">Sara Khan</p>
+                            <p class="text-xs text-primary uppercase">Corporate Employee</p>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div
+                            class="reveal border border-slate-100 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                            <p class="font-serif text-primary italic mb-4">Testimonial</p>
+                            <h3 class="text-xl font-bold text-secondary mb-6">What They Say</h3>
+                            <div class="w-16 h-16 bg-slate-200 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex justify-center gap-1 text-primary mb-6">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-500 text-sm mb-6 italic">"Khalida's Kitchen takes the hassle out of
+                                lunch planning. Truly satisfying and worth every penny!"</p>
+                            <p class="font-bold text-secondary text-sm">Ali Raza</p>
+                            <p class="text-xs text-primary uppercase">Corporate Employee</p>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div
+                            class="reveal border border-slate-100 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                            <p class="font-serif text-primary italic mb-4">Testimonial</p>
+                            <h3 class="text-xl font-bold text-secondary mb-6">What They Say</h3>
+                            <div class="w-16 h-16 bg-slate-200 rounded-full mx-auto mb-4 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex justify-center gap-1 text-primary mb-6">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-500 text-sm mb-6 italic">"I love the variety and quality. The taste of
+                                home is unmatched. Their punctuality is my go-to."</p>
+                            <p class="font-bold text-secondary text-sm">Sana Ahmed</p>
+                            <p class="text-xs text-primary uppercase">Corporate Employee</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Corporate/Catering CTA (Inspired by Image 4) -->
+            <section class="py-24 relative overflow-hidden bg-secondary">
+                <!-- Red Overlay Effect using Secondary Color -->
+                <div class="absolute inset-0 bg-secondary/90 z-10"></div>
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=1200"
+                        class="w-full h-full object-cover">
+                </div>
+
+                <div class="container mx-auto px-6 relative z-20 text-center">
+                    <div class="inline-block backdrop-blur-sm px-4 py-1 rounded-sm mb-6">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Ready to Book The Catering For <br /> Your
+                            Special Event?</h2>
+                    </div>
+                    <p class="text-white/80 text-sm md:text-base mb-10 max-w-2xl mx-auto leading-relaxed">
+                        Get our best corporate lunch catering services for your special event and ensure a <br
+                            class="hidden md:block"> smooth interplay of flavors and aromas emanating from our delicious
+                        food.
+                    </p>
+                    <button onclick="switchPage('contact')"
+                        class="bg-primary hover:bg-amber-400 text-white px-8 py-3 font-bold uppercase text-sm tracking-widest transition-all transform hover:scale-105 shadow-xl">
+                        Schedule Taste Testing
+                    </button>
+                </div>
+                <!-- Bottom Curve -->
+                <div class="absolute top-12 left-0 w-full overflow-hidden leading-none z-20" style="margin-top: 320px;">
+                    <svg class="relative block w-full h-[60px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path
+                            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                            class="fill-white" transform="scale(1, -1) translate(0, -120)"></path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Home Blog Preview -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <span class="text-primary font-bold tracking-widest uppercase text-sm">Our Blog</span>
+                            <h2 class="text-4xl font-serif font-bold text-secondary mt-2">Latest From Kitchen</h2>
+                        </div>
+                        <button onclick="switchPage('blog')"
+                            class="hidden md:flex text-primary font-bold items-center gap-2 hover:gap-4 transition-all">See
+                            All <i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Blog Card 1 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 cursor-pointer"
+                            onclick="switchPage('blog')">
+                            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-serif font-bold text-lg text-secondary mb-2">The Secret to Perfect
+                                    Biryani</h3>
+                                <p class="text-slate-500 text-sm">Discover the spices that make our biryani unique.</p>
+                            </div>
+                        </div>
+                        <!-- Blog Card 2 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 cursor-pointer"
+                            onclick="switchPage('blog')">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-serif font-bold text-lg text-secondary mb-2">Corporate Catering 101</h3>
+                                <p class="text-slate-500 text-sm">How to impress your clients with great food.</p>
+                            </div>
+                        </div>
+                        <!-- Blog Card 3 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 cursor-pointer"
+                            onclick="switchPage('blog')">
+                            <img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-serif font-bold text-lg text-secondary mb-2">Winter Specials</h3>
+                                <p class="text-slate-500 text-sm">Gajar ka Halwa is back on the menu!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center md:hidden">
+                        <button onclick="switchPage('blog')"
+                            class="text-primary font-bold inline-flex items-center gap-2">See All <i
+                                data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Corporate/Catering CTA -->
+            <!-- <section class="py-24 bg-secondary text-white relative overflow-hidden">
+                <div class="container mx-auto px-6 relative z-10 text-center">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Planning a Special Event?</h2>
+                    <p class="text-white/80 text-lg mb-10 max-w-2xl mx-auto">
+                        From corporate lunches to family gatherings, let us handle the food while you enjoy the moment.
+                    </p>
+                    <button onclick="switchPage('contact')"
+                        class="bg-primary hover:bg-white hover:text-secondary text-white px-10 py-4 rounded-full font-bold transition-all transform hover:scale-105">Get
+                        a Quote</button>
+                </div>
+            </section> -->
+        </div>
+
+        <!-- ==================== MENU PAGE ==================== -->
+        <div id="menu-page" class="page-section pt-32 pb-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl md:text-6xl font-serif font-bold text-secondary mb-6">Our Full Menu</h1>
+                    <p class="text-slate-500 max-w-2xl mx-auto text-lg">Choose from our daily staples to special treats.
+                    </p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-16" id="menu-tabs">
+                    <button
+                        class="menu-tab-btn active px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-secondary bg-secondary text-white shadow-lg text-sm md:text-base"
+                        onclick="filterMenu('meat', this)">Meat Delight</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('veggies', this)">Veggies & Lentils</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('rice', this)">Rice Bar</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('fastfood', this)">Sandwiches & Rolls</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('sides', this)">Salads & Sides</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('special', this)">Ammi's Specials</button>
+
+                    <button
+                        class="menu-tab-btn px-6 py-2 md:px-8 md:py-3 rounded-full font-medium transition-all border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary text-sm md:text-base"
+                        onclick="filterMenu('weekly', this)">Weekly Plans</button>
+                </div>
+
+                <!-- Menu Items Container -->
+                <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Items will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ABOUT PAGE ==================== -->
+        <div id="about-page" class="page-section pt-32 pb-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center mb-16">
+                    <h1 class="text-5xl md:text-6xl font-serif font-bold text-secondary mb-8">The Story of Khalida's
+                        Kitchen</h1>
+                    <p class="text-2xl text-slate-600 leading-relaxed font-light italic">"We are not just a business; we
+                        are a family sharing our love for food with yours."</p>
+                </div>
+                <div class="bg-white rounded-[3rem] overflow-hidden shadow-2xl grid md:grid-cols-2 mb-16">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=800"
+                        class="h-full object-cover min-h-[400px]" alt="Mom Cooking">
+                    <div class="p-12 md:p-20 flex flex-col justify-center bg-orange-50">
+                        <h3 class="text-2xl font-serif font-bold mb-4 text-secondary">Founded in 2024</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Khalida's Kitchen was born out of a passion for authentic, home-cooked meals. Based in
+                            Lahore, the heart of food lovers, we realized that while there are many restaurants, finding
+                            hygienic, high-quality "Ghar ka Khana" was a challenge.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            We specialize in a wide variety of cuisines, crafted by Mom. Whether you crave Desi,
+                            Continental, or Fusion dishes, our kitchen ensures a delicious experience every time.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="text-4xl font-bold text-primary mb-2">500+</h3>
+                        <p class="text-slate-600">Happy Customers</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="text-4xl font-bold text-primary mb-2">100%</h3>
+                        <p class="text-slate-600">Homemade Hygiene</p>
+                    </div>
+                    <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="text-4xl font-bold text-primary mb-2">50+</h3>
+                        <p class="text-slate-600">Corporate Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BLOG PAGE ==================== -->
+        <div id="blog-page" class="page-section pt-32 pb-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h1 class="text-5xl font-serif font-bold text-secondary">Our Blog</h1>
+                    <p class="mt-4 text-slate-500">Read stories from inside the kitchen.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Blog 1 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div class="p-8">
+                            <span
+                                class="bg-orange-100 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase">Oct
+                                12, 2024</span>
+                            <h3 class="font-serif font-bold text-xl text-secondary mt-3 mb-3">The Secret to Perfect
+                                Biryani</h3>
+                            <p class="text-slate-500 text-sm">Why our homemade spice blend makes all the difference in
+                                taste and aroma.</p>
+                        </div>
+                    </div>
+                    <!-- Blog 2 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div class="p-8">
+                            <span
+                                class="bg-orange-100 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase">Nov
+                                05, 2024</span>
+                            <h3 class="font-serif font-bold text-xl text-secondary mt-3 mb-3">Corporate Catering 101
+                            </h3>
+                            <p class="text-slate-500 text-sm">How to keep your team happy and productive with good,
+                                hygienic food.</p>
+                        </div>
+                    </div>
+                    <!-- Blog 3 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer">
+                        <div class="h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&q=80&w=600"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div class="p-8">
+                            <span
+                                class="bg-orange-100 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase">Nov
+                                20, 2024</span>
+                            <h3 class="font-serif font-bold text-xl text-secondary mt-3 mb-3">Winter Specials are Here!
+                            </h3>
+                            <p class="text-slate-500 text-sm">Introducing Gajar ka Halwa and Kashmiri Chai to the menu
+                                for the season.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CONTACT PAGE ==================== -->
+        <div id="contact-page" class="page-section pt-32 pb-20 bg-slate-50 min-h-screen">
+            <div class="container mx-auto px-6">
+                <!-- Contact Layout based on Image -->
+                <div class="bg-white rounded-[2rem] shadow-xl p-8 md:p-12 max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+
+                        <!-- LEFT: Form Section -->
+                        <div class="bg-white">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm text-slate-500 mb-1">Your Name</label>
+                                    <div class="relative">
+                                        <input type="text" placeholder="John Doe"
+                                            class="w-full border border-slate-200 rounded-full px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                                        <i data-lucide="user"
+                                            class="w-4 h-4 absolute right-4 top-3.5 text-slate-400"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-500 mb-1">Your Phone</label>
+                                    <div class="relative">
+                                        <input type="text" placeholder="Your Phone"
+                                            class="w-full border border-slate-200 rounded-full px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                                        <i data-lucide="phone"
+                                            class="w-4 h-4 absolute right-4 top-3.5 text-slate-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="block text-sm text-slate-500 mb-1">Your Address</label>
+                                <div class="relative">
+                                    <input type="text" placeholder="Your Address"
+                                        class="w-full border border-slate-200 rounded-full px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                                    <i data-lucide="map-pin"
+                                        class="w-4 h-4 absolute right-4 top-3.5 text-slate-400"></i>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm text-slate-500 mb-1">Message</label>
+                                <div class="relative">
+                                    <textarea placeholder="Write Message.." rows="4"
+                                        class="w-full border border-slate-200 rounded-3xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none"></textarea>
+                                    <i data-lucide="mail" class="w-4 h-4 absolute right-4 top-3.5 text-slate-400"></i>
+                                </div>
+                            </div>
+
+                            <button
+                                class="w-full bg-primary hover:bg-amber-600 text-white font-bold py-4 rounded-full shadow-lg transition-colors">
+                                Send Message
+                            </button>
+                        </div>
+
+                        <!-- RIGHT: Info Section -->
+                        <div class="flex flex-col justify-center bg-orange-50 p-8 rounded-3xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold tracking-widest text-primary uppercase">Message Us</span>
+                                <svg width="40" height="10" viewBox="0 0 40 10" class="text-primary">
+                                    <path d="M0 5 Q 5 0, 10 5 T 20 5 T 30 5 T 40 5" stroke="currentColor" fill="none" />
+                                </svg>
+                            </div>
+                            <h2 class="text-4xl font-serif font-bold text-secondary mb-4">Bring Homemade Happiness to
+                                Your Table</h2>
+                            <p class="text-slate-500 mb-8 text-sm leading-relaxed">
+                                Ready to taste the best homemade food in Lahore? Call us directly or visit our cloud
+                                kitchen for pickup orders.
+                            </p>
+
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-sm">Requesting A Call:</p>
+                                        <p class="font-bold text-secondary">0304-4145785</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-sm">Open Hours:</p>
+                                        <p class="font-bold text-secondary">11 am – 9 pm</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-sm">Location:</p>
+                                        <p class="font-bold text-secondary">Lahore, Punjab (Cloud Kitchen)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div
+                    class="max-w-6xl mx-auto mt-12 rounded-[2rem] overflow-hidden shadow-xl h-80 border-4 border-white">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3399.043657782163!2d74.3587!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1625561234567!5m2!1sen!2s"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div id="checkout-page" class="page-section pt-24 pb-20 bg-slate-50 min-h-screen">
+            <div class="container mx-auto px-4 md:px-6">
+                <h1 class="text-3xl font-serif font-bold text-secondary mb-8">Review and place your order</h1>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-6">
+
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                            <h2 class="text-xl font-bold text-secondary mb-4">Delivery Address</h2>
+                            <div class="h-32 bg-slate-100 rounded-xl mb-4 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&q=80&w=1000"
+                                    class="w-full h-full object-cover opacity-50">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div
+                                        class="bg-white px-4 py-2 rounded-full shadow-md text-sm font-bold flex items-center gap-2">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i> Gulberg III, Lahore
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Street
+                                        /
+                                        House No.</label>
+                                    <input type="text" placeholder="House 123, Street 4"
+                                        class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Floor
+                                        /
+                                        Unit (Optional)</label>
+                                    <input type="text" placeholder="2nd Floor"
+                                        class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Note
+                                        to
+                                        Rider</label>
+                                    <input type="text" placeholder="e.g. Ring the doorbell twice"
+                                        class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                            <h2 class="text-xl font-bold text-secondary mb-4">Personal Details</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Email</label>
+                                    <input type="email" placeholder="you@example.com"
+                                        class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">First
+                                            Name</label>
+                                        <input type="text" placeholder="First Name"
+                                            class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Last
+                                            Name</label>
+                                        <input type="text" placeholder="Last Name"
+                                            class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Mobile
+                                        Number</label>
+                                    <input type="tel" placeholder="+92 300 1234567"
+                                        class="w-full border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                            <h2 class="text-xl font-bold text-secondary mb-4">Payment</h2>
+                            <div
+                                class="border border-primary bg-orange-50 rounded-xl p-4 flex items-center justify-between cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="banknote" class="w-6 h-6 text-primary"></i>
+                                    <span class="font-bold text-secondary">Cash on Delivery</span>
+                                </div>
+                                <div class="w-4 h-4 rounded-full border-4 border-primary bg-white"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 sticky top-24">
+                            <h2 class="text-lg font-bold text-secondary mb-2">Your Order from</h2>
+                            <p class="text-sm text-slate-500 mb-6">Khalida's Kitchen (Cloud Kitchen)</p>
+
+                            <div id="checkout-items-list" class="space-y-4 mb-6 max-h-64 overflow-y-auto pr-2">
+                            </div>
+
+                            <div class="border-t border-slate-100 pt-4 space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Subtotal</span>
+                                    <span class="text-secondary" id="checkout-subtotal">Rs. 0</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Standard Delivery</span>
+                                    <span class="text-secondary">Rs. 150</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500 flex items-center gap-1">Service Fee <i
+                                            data-lucide="info" class="w-3 h-3"></i></span>
+                                    <span class="text-secondary">Rs. 14.99</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center py-4 border-t border-b border-slate-100 mb-4">
+                                <div class="flex items-center gap-2 text-secondary font-medium">
+                                    <i data-lucide="utensils" class="w-4 h-4"></i> Cutlery
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="text-xl font-bold text-secondary">Total</span>
+                                <div class="text-right">
+                                    <span class="text-xl font-bold text-primary" id="checkout-total">Rs. 0</span>
+                                    <p class="text-xs text-slate-400">(incl. fees and tax)</p>
+                                </div>
+                            </div>
+
+                            <button
+                                class="w-full bg-primary hover:bg-amber-600 text-white py-4 rounded-xl font-bold shadow-lg transition-colors text-lg"
+                                onclick="alert('Order Placed Successfully!')">
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1a0f02] text-white pt-16 pb-12 border-t border-white/5 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="/logo/logo.jpg" alt="Khalida's Kitchen" class="w-12 h-12 rounded-lg object-cover">
+                        <span class="text-2xl font-serif font-bold">Khalida's Kitchen</span>
+                    </div>
+                    <p class="text-white/60 leading-relaxed mb-6 font-light">We bring the warmth of a mother's cooking
+                        to your workplace and events.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-8 text-primary">Quick Links</h4>
+                    <ul class="space-y-4 text-white/70">
+                        <li><button onclick="switchPage('home')" class="hover:text-primary text-left">Home</button></li>
+                        <li><button onclick="switchPage('menu')" class="hover:text-primary text-left">Menu</button></li>
+                        <li><button onclick="switchPage('about')" class="hover:text-primary text-left">About</button>
+                        </li>
+                        <li><button onclick="switchPage('blog')" class="hover:text-primary text-left">Blog</button>
+                        </li>
+                        <li><button onclick="switchPage('contact')"
+                                class="hover:text-primary text-left">Contact</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-8 text-primary">Contact</h4>
+                    <ul class="space-y-4 text-white/70">
+                        <li>0304-4145785</li>
+                        <li>Lahore, Pakistan</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-8 text-primary">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-primary transition-colors"><i
+                                data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-primary transition-colors"><i
+                                data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-primary transition-colors"><i
+                                data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+                <p>&copy; 2024 Khalida's Kitchen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="cart-overlay" onclick="toggleCart()"
+        class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity opacity-0"></div>
+
+    <div id="cart-sidebar"
+        class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-white">
+            <h2 class="text-xl font-serif font-bold text-secondary">Your Order</h2>
+            <button onclick="toggleCart()" class="text-slate-400 hover:text-primary">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div class="flex-grow overflow-y-auto p-6" id="cart-items-container">
+            <div id="empty-cart-msg" class="text-center py-10">
+                <div
+                    class="bg-orange-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+                    <i data-lucide="shopping-basket" class="w-10 h-10"></i>
+                </div>
+                <p class="text-slate-500">Your cart is empty</p>
+                <button onclick="toggleCart(); switchPage('menu')" class="mt-4 text-primary font-bold text-sm">Browse
+                    Menu</button>
+            </div>
+
+            <div id="cart-items-list" class="space-y-6 hidden"></div>
+
+            <div id="addons-section" class="mt-8 pt-8 border-t border-dashed border-slate-200 hidden">
+                <h3 class="font-bold text-secondary mb-4">Complete your meal</h3>
+                <div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+                    <div class="min-w-[140px] border border-slate-100 rounded-xl p-3 flex flex-col items-center text-center cursor-pointer hover:border-primary transition-colors"
+                        onclick="addAddon('Mint Raita', 50, 'https://untoldrecipesbynosheen.com/wp-content/uploads/2020/09/green-raita-featured.jpg')">
+                        <img src="https://untoldrecipesbynosheen.com/wp-content/uploads/2020/09/green-raita-featured.jpg"
+                            class="w-12 h-12 rounded-full mb-2 object-cover">
+                        <span class="text-xs font-bold text-secondary">Mint Raita</span>
+                        <span class="text-xs text-primary font-bold">Rs. 50</span>
+                        <button
+                            class="mt-2 text-xs bg-slate-100 px-2 py-1 rounded hover:bg-primary hover:text-white">+</button>
+                    </div>
+
+                    <div class="min-w-[140px] border border-slate-100 rounded-xl p-3 flex flex-col items-center text-center cursor-pointer hover:border-primary transition-colors"
+                        onclick="addAddon('Fresh Salad', 80, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa7SstcVQ8IkIndP-K9E2J2Tm2tt9hogq1Gg&s')">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa7SstcVQ8IkIndP-K9E2J2Tm2tt9hogq1Gg&s"
+                            class="w-12 h-12 rounded-full mb-2 object-cover">
+                        <span class="text-xs font-bold text-secondary">Fresh Salad</span>
+                        <span class="text-xs text-primary font-bold">Rs. 80</span>
+                        <button
+                            class="mt-2 text-xs bg-slate-100 px-2 py-1 rounded hover:bg-primary hover:text-white">+</button>
+                    </div>
+
+                    <div class="min-w-[140px] border border-slate-100 rounded-xl p-3 flex flex-col items-center text-center cursor-pointer hover:border-primary transition-colors"
+                        onclick="addAddon('Soft Drink', 100, 'https://static.tossdown.com/images/9fc63cc4-57b1-466d-ad2f-5d7a658576cf.webp')">
+                        <img src="https://static.tossdown.com/images/9fc63cc4-57b1-466d-ad2f-5d7a658576cf.webp"
+                            class="w-12 h-12 rounded-full mb-2 object-cover">
+                        <span class="text-xs font-bold text-secondary">Soft Drink</span>
+                        <span class="text-xs text-primary font-bold">Rs. 100</span>
+                        <button
+                            class="mt-2 text-xs bg-slate-100 px-2 py-1 rounded hover:bg-primary hover:text-white">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 bg-white border-t border-slate-100 shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+            <div class="flex justify-between mb-2 text-sm">
+                <span class="text-slate-500">Subtotal</span>
+                <span class="font-bold text-secondary" id="cart-subtotal">Rs. 0</span>
+            </div>
+            <div class="flex justify-between mb-4 text-sm">
+                <span class="text-slate-500">Delivery Fee</span>
+                <span class="font-bold text-primary">Rs. 150</span>
+            </div>
+            <div class="flex justify-between mb-6 text-lg font-bold">
+                <span class="text-secondary">Total</span>
+                <span class="text-secondary" id="cart-total">Rs. 150</span>
+            </div>
+            <button onclick="goToCheckout()" id="checkout-btn" disabled
+                class="w-full bg-primary hover:bg-amber-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold shadow-lg transition-colors flex justify-between px-6">
+                <span>Checkout</span>
+                <span id="btn-total">Rs. 0</span>
+            </button>
+        </div>
+    </div>
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-secondary text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 z-[80] translate-y-20 opacity-0 transition-all duration-300">
+        <div class="bg-green-500 rounded-full p-1"><i data-lucide="check" class="w-3 h-3"></i></div>
+        <span class="text-sm font-medium">Added to Cart successfully!</span>
+    </div>
+
+    <div id="success-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl shadow-2xl p-8 w-[90%] max-w-md text-center border-4 border-white animate-[bounceIn_0.5s_ease-out]">
+            <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-serif font-bold text-secondary mb-2">Order Placed!</h2>
+            <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                Thank you for choosing Khalida's Kitchen. Your delicious homemade meal is being prepared. You will
+                receive a
+                confirmation email shortly.
+            </p>
+            <button onclick="finishOrder()"
+                class="bg-primary hover:bg-amber-600 text-white w-full py-3.5 rounded-xl font-bold shadow-lg transition-transform hover:scale-105">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -40%) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+    </style>
+    <div id="subscription-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+            onclick="closeSubscriptionModal()">
+        </div>
+
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl shadow-2xl p-8 w-[90%] max-w-md text-center border-4 border-white animate-[bounceIn_0.5s_ease-out]">
+            <button onclick="closeSubscriptionModal()"
+                class="absolute top-4 right-4 text-slate-400 hover:text-secondary">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+                <i data-lucide="calendar-clock" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-serif font-bold text-secondary mb-2">Weekly Subscription</h2>
+            <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                To subscribe to our weekly meal plans, please contact us directly via WhatsApp. We'll set up a custom
+                plan
+                just for you!
+            </p>
+            <a href="https://wa.me/923044145785?text=Hi,%20I%20am%20interested%20in%20the%20Weekly%20Meal%20Plan."
+                target="_blank"
+                class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white w-full py-3.5 rounded-xl font-bold shadow-lg transition-transform hover:scale-105">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Open WhatsApp
+            </a>
+        </div>
+    </div>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. Menu Data ---
+
+        // --- 1. Menu Data ---
+        const menuItems = {
+            meat: [
+                { name: "Chicken Qorma", desc: "Traditional rich gravy with tender chicken.", price: "Rs. 850", img: "https://buykashmirisaffron.com/wp-content/uploads/2025/03/Saffron-Chicken-Korma-%E2%80%93-A-Royal-Mughlai-Dish-1200x675.png" },
+                { name: "Chicken Karahi", desc: "Spicy Lahori style wok-cooked chicken.", price: "Rs. 850", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken Handi", desc: "Boneless creamy chicken curry.", price: "Rs. 900", img: "https://www.unileverfoodsolutions.pk/dam/global-ufs/mcos/meps/pakistan/calcmenu/recipes/PK-recipes/chicken-&-other-poultry-dishes/darbari-malai-handi/main-header.jpg" },
+                { name: "Kabab Masala", desc: "Juicy kababs in spicy masala gravy.", price: "Rs. 750", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=600" },
+                { name: "Gola Kabab", desc: "Melt-in-mouth round spiced kababs.", price: "Rs. 500", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken White Karahi", desc: "Mild, creamy, and peppery delight.", price: "Rs. 950", img: "https://www.lecreuset.ca/dw/image/v2/BDRT_PRD/on/demandware.static/-/Sites-le-creuset-ca-master/default/dw4258774d/images/canada_recipes/Fall%202023/Balti_01.jpg?sw=650&sh=650&sm=fit" },
+                { name: "Degi Chicken", desc: "Authentic wedding-style chicken curry.", price: "Rs. 800", img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken Shashlik", desc: "Served with rice or on its own.", price: "Rs. 850", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS93xl8L5erSA9vw4d95z3M_wVb9ekcldJYQg&s" },
+                { name: "Qeema (Mutton/Beef)", desc: "Spicy minced meat with peas or potato.", price: "Rs. 950", img: "https://www.sugarspicenmore.com/wp-content/uploads/2020/12/Dum-Qeema-4-e1755940420115.png" }
+            ],
+            veggies: [
+                { name: "Aloo Matar", desc: "Potatoes and peas in tomato gravy.", price: "Rs. 450", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE4lRioGgQrzO16eBag8pglc6cMgZecE0fKg&s" },
+                { name: "Aloo Anday", desc: "Comforting potato and egg curry.", price: "Rs. 400", img: "https://foodfusion.com/wp-content/uploads/2018/06/Egg-Korma-Recipe-by-Food-Fusion-5.jpg" },
+                { name: "Gobhi Gosht", desc: "Cauliflower cooked with meat essence.", price: "Rs. 600", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&q=80&w=600" },
+                { name: "Mix Vegetable", desc: "Seasonal mixed vegetable stir fry.", price: "Rs. 450", img: "https://madhurasrecipe.com/wp-content/uploads/2020/10/Mix-Veg-Marathi-Recipe-feature-585x430.jpg" },
+                { name: "Palak Gosht", desc: "Spinach cooked with tender meat.", price: "Rs. 700", img: "https://www.desicookbook.com/wp-content/uploads/2021/12/side-view-of-the-palak-gosht-recipe-in-a-kadai-500x375-1.jpg" },
+                { name: "Daal Maash", desc: "Fry daal with butter tarka.", price: "Rs. 450", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=600" },
+                { name: "Daal Chana", desc: "Spiced split chickpeas fry.", price: "Rs. 400", img: "https://static01.nyt.com/images/2018/04/19/dining/19COOKING-DAL3/19COOKING-DAL3-threeByTwoMediumAt2X-v3.jpg" },
+                { name: "Daal Moong", desc: "Light and healthy lentil soup.", price: "Rs. 350", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=600" },
+                { name: "Kashmiri Daal", desc: "Special aromatic lentil dish.", price: "Rs. 500", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=600" }
+            ],
+            rice: [
+                { name: "Chicken Biryani", desc: "The classic king of rice dishes.", price: "Rs. 600", img: "https://authenticroyal.com/wp-content/uploads/2024/05/How-to-Make-Chicken-Biryani-Video.jpg" },
+                { name: "Kabuli Pulao", desc: "Sweet and savory rice with carrots/raisins.", price: "Rs. 650", img: "https://img.freepik.com/free-photo/top-view-rice-with-carrot-cooked-with-lamb-served-with-yogurt-salad_141793-2449.jpg?semt=ais_hybrid&w=740&q=80" },
+                { name: "Chana Pulao", desc: "Chickpea spiced rice.", price: "Rs. 450", img: "https://theoddonee.com/wp-content/uploads/2021/07/chana-pulao.jpg?w=819&h=768&crop=1" },
+                { name: "Matar Pulao", desc: "Seasonal peas pilaf.", price: "Rs. 450", img: "https://images.food52.com/D0JDZUlPK97fdVbxGqOYTmwbuh4=/999d8169-ad08-480e-bf09-c96f18c92eaa--2023-0522_recipe_matar-pulao_3x2_mark-weinberg_0163.jpeg?w=3840&q=75" },
+                { name: "Chinese Veg Rice", desc: "Egg fried rice with vegetables.", price: "Rs. 550", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken Yakhni Pulao", desc: "Rice cooked in rich chicken broth.", price: "Rs. 600", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&q=80&w=600" },
+                { name: "Mutton Pulao", desc: "Premium mutton rice.", price: "Rs. 950", img: "https://img.freepik.com/premium-photo/mutton-biryani-served-traditional-indian-metal-bo_974629-484888.jpg?semt=ais_hybrid&w=740&q=80" }
+            ],
+            fastfood: [
+                { name: "Classic Club Sandwich", desc: "Chicken, egg, cheese & veggies.", price: "Rs. 450", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken Panini", desc: "Grilled pressed sandwich.", price: "Rs. 500", img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=600" },
+                { name: "Veg Fried Sandwich", desc: "Crispy fried bread with filling.", price: "Rs. 350", img: "https://www.honeywhatscooking.com/wp-content/uploads/2023/02/72E7C24C-DC4D-45FC-85DE-3B3EC8830367-2-e1677049054562-720x532.jpg" },
+                { name: "Egg Pocket", desc: "Stuffed savory pocket.", price: "Rs. 300", img: "https://recipesbyclare.com/cdn-cgi/image/fit=cover,width=1280,height=720,format=auto/assets/images/1745235945689-mdm0ynna.webp" },
+                { name: "Bread Rolls", desc: "Chicken filled fried rolls.", price: "Rs. 250", img: "https://i.ytimg.com/vi/aZK4c9t9R4Y/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAxIpdoxGsbkg2FgYJOeBH1dt-NDw" },
+                { name: "Bread Kachori", desc: "Crispy delight.", price: "Rs. 200", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600" },
+                { name: "Paratha Roll (Fried)", desc: "Crispy chicken paratha roll.", price: "Rs. 350", img: "https://www.foodfusion.com/wp-content/uploads/2024/07/Special-Reshedar-Chicken-Paratha-Roll-REcipe-by-Food-Fusion-2.jpg" },
+                { name: "Paratha Roll (Grilled)", desc: "BBQ chicken paratha roll.", price: "Rs. 380", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=600" }
+            ],
+            sides: [
+                { name: "Russian Salad", desc: "Creamy fruit and veg salad.", price: "Rs. 350", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" },
+                { name: "Macaroni Salad", desc: "Cold pasta salad.", price: "Rs. 300", img: "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chana Salad", desc: "Spicy chickpea salad.", price: "Rs. 250", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" },
+                { name: "Chicken Macaroni", desc: "Desi style spicy macaroni.", price: "Rs. 450", img: "https://iambaker.net/wp-content/uploads/2019/09/cajun-mac.jpg" },
+                { name: "Cutlets", desc: "Potato and chicken cutlets.", price: "Rs. 100/pc", img: "https://c.ndtvimg.com/2023-07/f0fevdl_cutlet_240x180_30_July_23.jpg" },
+                { name: "Chicken Soup", desc: "Hot and sour or corn soup.", price: "Rs. 300", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=600" },
+                { name: "White Sauce Pasta", desc: "Creamy cheesy pasta.", price: "Rs. 600", img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&q=80&w=600" },
+                { name: "Speghetti", desc: "Spicy chicken spaghetti.", price: "Rs. 500", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSexrXGOWTpqyNpVFmHlhqUv7v_J_Wq2g_Gpw&s" },
+                { name: "Potato Cheese Balls", desc: "Fried cheese snacks.", price: "Rs. 300", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCgOu30PlDQcPLFyzBYKT113HxInS47G0qZw&s" }
+            ],
+            special: [
+                { name: "Gurr Walay Chawal", desc: "Traditional jaggery rice.", price: "Rs. 400", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=80&w=600" },
+                { name: "Mesu", desc: "Traditional sweet (Mysore Pak style).", price: "Rs. 500", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF2Hzey3SkhpevfbIefzelRUr-nkY-WXV06Q&s" },
+                { name: "Aloo Bukhara Chutney", desc: "Sweet and tangy plum sauce.", price: "Rs. 300", img: "https://rumkisgoldenspoon.com/wp-content/uploads/2022/02/Aloo-bukhara-chutney.jpg" },
+                { name: "Bread Pudding", desc: "Soft dessert.", price: "Rs. 350", img: "https://bakesbybrownsugar.com/wp-content/uploads/2019/04/Roasted-Peach-Bread-Pudding-4-scaled.jpg" },
+                { name: "Panjiri", desc: "Winter special healthy mix.", price: "Rs. 1200/kg", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE948LYSTohjx47SUPWqRnfjkIGBFrWB_PfQ&s" },
+                { name: "Aloo Chicken Tikki", desc: "Ammi's special cutlets.", price: "Rs. 150/pc", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQghOfFP4AuzWB1s3jamf7zsdsFLlmqWDqhEw&s" },
+                { name: "Anday Ka Halwa", desc: "Egg dessert (Meetha Edition).", price: "Rs. 500", img: "https://static.toiimg.com/thumb/52521308.cms?width=1200&height=900" },
+                { name: "Sewaiyan", desc: "Vermicelli dessert.", price: "Rs. 300", img: "https://www.vegrecipesofindia.com/wp-content/uploads/2016/05/meethi-seviyan-recipe07.jpg" }
+            ],
+            weekly: [
+                { name: "Week 1 Plan", desc: "Chicken Karahi, Daal Chawal, Palak Gosht, Aloo Matar + Egg, Chicken Biryani, Daal Maash.", price: "Subscribe", img: "https://www.hmagpak.com/digital_images/large/2025-01-23/pakistani-cuisine-goes-global-the-rise-of-desi-flavors-in-international-food-trends-1737576496-1294.jpg" },
+                { name: "Week 2 Plan", desc: "Aloo Keema, Karri Chawal, Aloo Gosht, Mix Veg, Chicken Pulao, Daal Masoor.", price: "Subscribe", img: "https://c.ndtvimg.com/2025-03/2aut47ag_north-indian-food_625x300_28_March_25.jpg?im=FeatureCrop,algorithm=dnn,width=545,height=307" },
+                { name: "Week 3 Plan", desc: "White Qorma, Matar Pulao, Chanay, Gobhi Gosht, Kofta Biryani, Daal Moong.", price: "Subscribe", img: "https://miro.medium.com/v2/resize:fit:1400/1*T6oQO4NCWQI9aCVGzx4IiQ.jpeg" },
+                { name: "Week 4 Plan", desc: "Chicken Kebab Masala, Chana Pulao, Karri Pakora, Shimla Mirch Chicken, Chinese Rice, Kashmiri Daal.", price: "Subscribe", img: "https://static.vecteezy.com/system/resources/previews/042/606/211/large_2x/chicken-or-beef-red-karahi-daal-moong-mash-chana-channay-korma-nihari-fry-makhni-qeema-white-karahi-served-in-a-plate-isolated-on-table-top-view-of-indian-and-assorted-pakistani-desi-food-photo.jpg" },
+                { name: "Add-ons", desc: "Sada Roti, Paratha, Raita, Salad available with all meals.", price: "Extra", img: "https://m.economictimes.com/thumb/msid-59858435,width-1200,height-900,resizemode-4,imgsize-614611/add-rainbow-to-your-meals-switch-to-smart-add-ons-that-up-your-foods-nutritional-value.jpg" }
+            ]
+        };
+
+        // --- 2. State & Initialization ---
+        let cart = [];
+        const deliveryFee = 150;
+        const serviceFee = 14.99;
+
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.classList.add('loader-hidden');
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1500);
+
+            // Initial Renders
+            filterMenu('meat', document.querySelector('.menu-tab-btn'));
+            if (document.getElementById('home-menu-grid')) {
+                filterHomeMenu('meat', document.querySelector('.home-menu-tab'));
+            }
+        });
+
+        // --- 3. Navigation Logic ---
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-page'));
+            document.getElementById(pageId + '-page').classList.add('active-page');
+            window.scrollTo(0, 0);
+
+            const nav = document.getElementById('navbar');
+            const title = document.getElementById('nav-brand-title');
+            const sub = document.getElementById('nav-brand-subtitle');
+            const links = document.querySelectorAll('.nav-link');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileCartBtn = document.getElementById('mobile-cart-btn');
+
+            links.forEach(l => l.classList.remove('active-link'));
+            const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active-link');
+
+            // Checkout and Menu pages share the "white" styling
+            if (pageId === 'home') {
+                nav.classList.remove('bg-white', 'shadow-md');
+                nav.classList.add('bg-transparent');
+                title.classList.replace('text-secondary', 'text-white');
+                sub.classList.replace('text-primary', 'text-amber-300');
+                mobileBtn.classList.replace('text-secondary', 'text-white');
+                mobileCartBtn.classList.replace('text-secondary', 'text-white');
+                links.forEach(l => l.classList.replace('text-slate-600', 'text-white/90'));
+            } else {
+                nav.classList.add('bg-white', 'shadow-md');
+                nav.classList.remove('bg-transparent');
+                title.classList.replace('text-white', 'text-secondary');
+                sub.classList.replace('text-amber-300', 'text-primary');
+                mobileBtn.classList.replace('text-white', 'text-secondary');
+                mobileCartBtn.classList.replace('text-white', 'text-secondary');
+                links.forEach(l => l.classList.replace('text-white/90', 'text-slate-600'));
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // --- 4. Menu Rendering ---
+        function filterMenu(category, btnElement) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow-lg');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+            btnElement.classList.add('bg-secondary', 'text-white', 'border-secondary', 'shadow-lg');
+
+            populateGrid(grid, category);
+        }
+
+        function filterHomeMenu(category, btnElement) {
+            const grid = document.getElementById('home-menu-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            document.querySelectorAll('.home-menu-tab').forEach(btn => {
+                btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+            btnElement.classList.add('bg-secondary', 'text-white', 'border-secondary', 'shadow');
+
+            populateGrid(grid, category, 4);
+        }
+
+        function populateGrid(gridElement, category, limit = 100) {
+            menuItems[category].slice(0, limit).forEach(item => {
+                let priceStr = item.price.replace(/[^\d]/g, '');
+                let cleanPrice = parseInt(priceStr) || 0;
+                let safeName = item.name.replace(/'/g, "\\'");
+                let safeImg = item.img;
+
+                let buttonHtml;
+
+                // Check if it's the weekly category
+                if (category === 'weekly') {
+                    buttonHtml = `
+                <button onclick="openSubscriptionModal()" 
+                    class="w-full border-2 border-primary bg-primary text-white font-bold py-3 rounded-xl transition-colors duration-300 flex items-center justify-center gap-2 hover:bg-amber-600">
+                    Subscribe Now <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                </button>`;
+                } else {
+                    buttonHtml = `
+                <button onclick="addToCart('${safeName}', ${cleanPrice}, '${safeImg}')" 
+                    class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-xl transition-colors duration-300 flex items-center justify-center gap-2">
+                    Add to Order <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>`;
+                }
+
+                const card = `
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group border border-slate-100 animate-[fadeIn_0.5s_ease-out]">
+                <div class="h-56 overflow-hidden relative">
+                   <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-slate-900/0 transition-all z-10"></div>
+                   <img src="${item.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                   <div class="absolute bottom-4 left-4 z-20">
+                      <span class="bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold text-secondary shadow-lg">${item.price}</span>
+                   </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-serif font-bold text-xl text-secondary mb-2">${item.name}</h3>
+                    <p class="text-slate-500 text-sm mb-4 leading-relaxed line-clamp-2">${item.desc}</p>
+                    ${buttonHtml}
+                </div>
+            </div>
+        `;
+                gridElement.innerHTML += card;
+            });
+            lucide.createIcons();
+        }
+
+        // --- 5. Cart & Order Logic ---
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function addToCart(name, price, img) {
+            if (price === 0) {
+                alert("Please contact us directly for subscription plans.");
+                return;
+            }
+
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2000);
+        }
+
+        function addAddon(name, price, img) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                // Now uses the 'img' passed from the HTML click event
+                cart.push({ name, price, img: img, qty: 1 });
+            }
+            updateCartUI();
+            showToast(); // Optional: Show toast for add-ons too
+        }
+        function removeFromCart(name) {
+            const index = cart.findIndex(item => item.name === name);
+            if (index > -1) {
+                if (cart[index].qty > 1) {
+                    cart[index].qty--;
+                } else {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function deleteItem(name) {
+            const index = cart.findIndex(item => item.name === name);
+            if (index > -1) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-list');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const addons = document.getElementById('addons-section');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const btnTotal = document.getElementById('btn-total');
+
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const badges = [document.getElementById('cart-badge-desktop'), document.getElementById('cart-badge-mobile')];
+
+            badges.forEach(badge => {
+                if (badge) {
+                    badge.innerText = totalQty;
+                    if (totalQty > 0) {
+                        badge.classList.remove('opacity-0');
+                    } else {
+                        badge.classList.add('opacity-0');
+                    }
+                }
+            });
+
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.classList.add('hidden');
+                addons.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                checkoutBtn.disabled = true;
+                subtotalEl.innerText = "Rs. 0";
+                totalEl.innerText = "Rs. 0";
+                btnTotal.innerText = "Rs. 0";
+            } else {
+                container.classList.remove('hidden');
+                addons.classList.remove('hidden');
+                emptyMsg.classList.add('hidden');
+                checkoutBtn.disabled = false;
+
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    subtotal += item.price * item.qty;
+                    const html = `
+                <div class="flex items-center gap-4 animate-[fadeIn_0.3s_ease-out]">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden border border-slate-100 flex-shrink-0">
+                        <img src="${item.img}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-secondary text-sm line-clamp-1">${item.name}</h4>
+                        <p class="text-xs text-slate-500 mb-2">Rs. ${item.price}</p>
+                        <div class="flex items-center gap-3">
+                            <button onclick="removeFromCart('${item.name}')" class="w-6 h-6 rounded bg-slate-100 hover:bg-primary hover:text-white flex items-center justify-center transition-colors">-</button>
+                            <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="addToCart('${item.name}', ${item.price}, '${item.img}')" class="w-6 h-6 rounded bg-slate-100 hover:bg-primary hover:text-white flex items-center justify-center transition-colors">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-primary text-sm mb-2">Rs. ${item.price * item.qty}</p>
+                        <button onclick="deleteItem('${item.name}')" class="text-slate-300 hover:text-red-500 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+                    container.innerHTML += html;
+                });
+
+                subtotalEl.innerText = `Rs. ${subtotal}`;
+                totalEl.innerText = `Rs. ${subtotal + deliveryFee}`;
+                btnTotal.innerText = `Rs. ${subtotal + deliveryFee}`;
+            }
+            lucide.createIcons();
+        }
+
+        function goToCheckout() {
+            toggleCart();
+            switchPage('checkout');
+            renderCheckoutSummary();
+        }
+
+        function renderCheckoutSummary() {
+            const list = document.getElementById('checkout-items-list');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const totalEl = document.getElementById('checkout-total');
+
+            list.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.qty;
+                list.innerHTML += `
+            <div class="flex justify-between items-start">
+                <div class="flex gap-2">
+                    <span class="text-slate-500 font-bold">${item.qty}x</span>
+                    <span class="text-secondary text-sm">${item.name}</span>
+                </div>
+                <span class="text-slate-600 text-sm">Rs. ${item.price * item.qty}</span>
+            </div>
+        `;
+            });
+
+            subtotalEl.innerText = `Rs. ${subtotal}`;
+            const finalTotal = subtotal + deliveryFee + serviceFee;
+            totalEl.innerText = `Rs. ${finalTotal.toFixed(2)}`;
+        }
+
+        // Modal Logic
+        function placeOrder() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function finishOrder() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            cart = [];
+            updateCartUI();
+            switchPage('home');
+        }
+
+        document.querySelector('#checkout-page button.w-full.bg-primary').onclick = placeOrder;
+
+        // Subscription Modal Logic
+        function openSubscriptionModal() {
+            document.getElementById('subscription-modal').classList.remove('hidden');
+        }
+
+        function closeSubscriptionModal() {
+            document.getElementById('subscription-modal').classList.add('hidden');
+        }
+
+        // --- 6. Scroll Animations ---
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add('active');
+                }
+            }
+
+            if (document.getElementById('home-page').classList.contains('active-page')) {
+                const nav = document.getElementById('navbar');
+                const title = document.getElementById('nav-brand-title');
+                const sub = document.getElementById('nav-brand-subtitle');
+                const links = document.querySelectorAll('.nav-link');
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileCartBtn = document.getElementById('mobile-cart-btn');
+
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-white', 'shadow-md');
+                    nav.classList.remove('bg-transparent');
+                    title.classList.replace('text-white', 'text-secondary');
+                    sub.classList.replace('text-amber-300', 'text-primary');
+                    mobileBtn.classList.replace('text-white', 'text-secondary');
+                    mobileCartBtn.classList.replace('text-white', 'text-secondary');
+                    links.forEach(l => l.classList.replace('text-white/90', 'text-slate-600'));
+                } else {
+                    nav.classList.remove('bg-white', 'shadow-md');
+                    nav.classList.add('bg-transparent');
+                    title.classList.replace('text-secondary', 'text-white');
+                    sub.classList.replace('text-primary', 'text-amber-300');
+                    mobileBtn.classList.replace('text-secondary', 'text-white');
+                    mobileCartBtn.classList.replace('text-secondary', 'text-white');
+                    links.forEach(l => l.classList.replace('text-slate-600', 'text-white/90'));
+                }
+            }
+        }
+
+    </script>
+</body>
+
+</html>
